@@ -3,7 +3,7 @@ layout: post
 title: Sonic Frontier 모작
 category: dev
 date: 2025-10-29 06:21
-last_modified_at: 2025-10-31 11:43
+last_modified_at: 2026-10-21 02:32
 tags: [Game,Dev,Study,Programming,Sonic,SonicFrontier,소닉프론티어,소닉,]
 ---
 
@@ -22,7 +22,7 @@ tags: [Game,Dev,Study,Programming,Sonic,SonicFrontier,소닉프론티어,소닉,
 ## 기술 스택
 
 - C++
-- DirextX11(DX11)
+- DirectX11(DX11)
 
 ## 외부 라이브러리
 
@@ -69,7 +69,7 @@ Entity-Component-System(ECS) 에 가까운 프레임워크를 작성하여 사�
 
 
 뼈를 이용한 애니메이션으로, 정점 쉐이더에서 뼈의 변화에 따른 정점의 위치를 변화 시켜 픽셀 쉐이더로 넘겼다.
-현재 애니메이션과 다음 애니메이션의 이어짐이 어색하지 않도록, 애니메이션에 사용된 뼈의 위치를 보간 했다.
+CAnimator::Play_Animation에서 이전·현재 애니메이션을 각각 샘플링하고, 뼈의 로컬 변환을 스케일·회전·이동으로 분해했습니다. 스케일과 이동은 Lerp, 회전은 Quaternion Slerp로 혼합한 뒤 행렬을 다시 구성해 상태 전환을 표현했습니다.
 상태에 따라서 애니메이션을 바꾸고, 콤보 공격시 특정 시간내에 입력을 계속한다면 다음 공격이 나가게 했다. 
 
 
@@ -85,7 +85,10 @@ Entity-Component-System(ECS) 에 가까운 프레임워크를 작성하여 사�
 
 
 IMGUI를 통해 뷰포트를 만들었으며, Window 창의 크기에따라서 비율에 맞게 조정될 수 있도록 만들었으며, 그에 따른 UV나 피킹위치에 대해서 보정을 해줬다. 멀티 렌더 타겟을 사용 하고 있기 때문에 원하는 렌더타겟을 뷰포트에 띄워주기 위해 IMGUI에 이미지 복사를 통해 보여줬다. 
-픽셀 피킹을 통해 선택된 자리에 객체가 있다면 ID를 검색해서 포커스 해주고
+피킹 렌더 타깃의 RGB 값을 객체 ID로 해석하고, ID에 대응하는 객체를 찾아 선택 대상으로 지정했습니다. 선택한 객체는 ImGuizmo 기즈모 또는 수치 입력으로 위치, 회전, 크기를 수정할 수 있도록 했습니다.
+
+
+CPicking_System은 읽기 요청 시 Staging Texture를 생성하고 CopyResource와 Map으로 CPU에서 픽셀을 읽습니다. 이는 GPU ID 피킹의 구현 경로이며, 비동기 읽기나 비용 최적화까지 완료한 방식으로 설명할 수는 없습니다. 읽기 빈도와 GPU·CPU 동기화 비용은 별도 측정이 필요합니다.
 
 
 ## UI 툴
@@ -107,10 +110,29 @@ IMGUI를 통해 뷰포트를 만들었으며, Window 창의 크기에따라서 �
 ## 스플라인 
 
 
-점과 점사이를 잇는 선분을 캣멀롬 공식에 의하여 
+CSpline_Component에서 네 제어점을 이용한 Catmull-Rom 보간으로 경로를 샘플링했습니다. 샘플 사이의 접선과 노멀·바이노멀을 계산하고, 누적 길이를 기록한 경로 프레임을 구성했습니다. Find_Closest_Param은 위치를 각 경로 구간에 투영해 가장 가까운 지점의 누적 길이를 전체 길이로 정규화합니다.
+
+
+	제어점이 변경되어 Dirty 상태가 되면 CGameObject_Spline에서 경로와 렌더 버퍼를 갱신하고, CRigidBody::Create_Colliders_Along_Spline을 호출해 PhysX 충돌체를 다시 생성합니다. 경로 편집과 충돌체 배치를 연결한 구현입니다.
+
+
+	경로의 충돌체와 레일 외형은 별도로 다뤘습니다. 레일 모델을 셰이더에서 스플라인에 맞춰 변형하는 방식도 시도했지만 완성하지 못했고, 급격히 꺾이는 구간의 모델 문제도 작업 기록에 남아 있습니다.
 
 
 ---
+
+
+## 코드 근거와 분석 범위
+
+
+[GitHub 저장소](https://github.com/Bamtoliya/DX11MH)의 main 커밋 `13def1f` 기준입니다.
+
+- [Spline_Component.cpp](https://github.com/Bamtoliya/DX11MH/blob/13def1fcbacdc6222885864842cd174fc85d979d/Engine/Private/Spline_Component.cpp) · [GameObject_Spline.cpp](https://github.com/Bamtoliya/DX11MH/blob/13def1fcbacdc6222885864842cd174fc85d979d/Engine/Private/GameObject_Spline.cpp): Catmull-Rom 보간, 경로 프레임, PhysX 충돌체 재생성
+- [Animator.cpp](https://github.com/Bamtoliya/DX11MH/blob/13def1fcbacdc6222885864842cd174fc85d979d/Engine/Private/Animator.cpp): 이전·현재 애니메이션의 변환 보간
+- [Picking_System.cpp](https://github.com/Bamtoliya/DX11MH/blob/13def1fcbacdc6222885864842cd174fc85d979d/Engine/Private/Picking_System.cpp): ID 렌더 타깃의 CPU 읽기와 선택 객체 조회
+- [VIBuffer_Instance.cpp](https://github.com/Bamtoliya/DX11MH/blob/13def1fcbacdc6222885864842cd174fc85d979d/Engine/Private/VIBuffer_Instance.cpp): DrawIndexedInstanced 호출
+
+코드의 구현 경로를 확인한 범위입니다. 빌드·플레이와 로딩 시간·GPU 비용의 재측정은 수행하지 않았습니다.
 
 
 ## 아쉬운 점
