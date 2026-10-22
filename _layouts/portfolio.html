@@ -2,3 +2,96 @@
 layout: default
 ---
 
+{% assign portfolio = site.data.portfolio %}
+<div class="portfolio-page">
+  <section class="portfolio-hero" aria-labelledby="portfolio-title">
+    <p class="portfolio-eyebrow">GAME CLIENT / RENDERING / TOOLS</p>
+    <h1 id="portfolio-title">{{ portfolio.name }}<span>{{ portfolio.name_en }}</span></h1>
+    <p class="portfolio-intro">{{ portfolio.intro }}</p>
+    <p class="portfolio-about">{{ portfolio.about }}</p>
+    <div class="portfolio-hero-bottom">
+      <nav class="portfolio-links" aria-label="프로필 링크">
+        <a href="{{ portfolio.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="mailto:{{ portfolio.email }}">이메일</a>
+        <a href="#selected-projects">주요 프로젝트 <span aria-hidden="true">↓</span></a>
+      </nav>
+      <p class="portfolio-updated">Updated {{ portfolio.updated }}</p>
+    </div>
+  </section>
+
+  <section class="portfolio-section" aria-labelledby="engine-heading">
+    <div class="portfolio-section-heading"><h2 id="engine-heading">현재 개발 중</h2><span>Engine &amp; Editor</span></div>
+    {% assign project = portfolio.featured %}
+    <article class="portfolio-feature" id="{{ project.id }}">
+      <div class="portfolio-project-meta"><span>{{ project.category }}</span><span class="portfolio-status">{{ project.status }}</span></div>
+      <div class="portfolio-feature-title"><h3>{{ project.title }}</h3><p>{{ project.period }}</p></div>
+      <p class="portfolio-project-summary">{{ project.summary }}</p>
+      <ul class="portfolio-tags" aria-label="사용 기술">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+      <div class="portfolio-feature-details">
+        {% for highlight in project.highlights %}
+        <div><h4>{{ highlight.title }}</h4><p>{{ highlight.text }}</p></div>
+        {% endfor %}
+      </div>
+      <p class="portfolio-project-note">{{ project.note }}</p>
+      {% include portfolio-links.html links=project.links %}
+    </article>
+  </section>
+
+  <section class="portfolio-section" id="selected-projects" aria-labelledby="projects-heading">
+    <div class="portfolio-section-heading"><h2 id="projects-heading">주요 프로젝트</h2><span>Selected work · 2024–2025</span></div>
+    <div class="portfolio-project-grid">
+      {% for project in portfolio.projects %}
+      <article class="portfolio-project" id="{{ project.id }}">
+        <div class="portfolio-project-meta"><span>{{ project.category }}</span><span class="portfolio-project-number">{{ project.number }}</span></div>
+        <h3>{{ project.title }}</h3>
+        <p class="portfolio-project-period">{{ project.period }}</p>
+        <p class="portfolio-project-role">{{ project.role }}</p>
+        <p class="portfolio-project-summary">{{ project.summary }}</p>
+        <ul class="portfolio-tags" aria-label="사용 기술">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        <ul class="portfolio-highlights">{% for highlight in project.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul>
+        {% include portfolio-links.html links=project.links %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="portfolio-section" aria-labelledby="skills-heading">
+    <div class="portfolio-section-heading"><h2 id="skills-heading">사용 기술</h2><span>프로젝트에서 사용한 도구</span></div>
+    <div class="portfolio-skills">
+      {% for group in portfolio.skills %}
+      <div><h3>{{ group.title }}</h3><p>{{ group.items | join: ' · ' }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="portfolio-section" aria-labelledby="earlier-heading">
+    <div class="portfolio-section-heading"><h2 id="earlier-heading">이전 프로젝트</h2><span>Unity · Web · Desktop</span></div>
+    <div class="portfolio-earlier-list">
+      {% for project in portfolio.earlier_projects %}
+      <article class="portfolio-earlier-project">
+        <img src="{{ project.image | relative_url }}" alt="{{ project.title }} 프로젝트 화면" loading="lazy" width="240" height="150">
+        <div><p class="portfolio-project-meta">{{ project.category }}</p><h3>{{ project.title }}</h3><p class="portfolio-project-summary">{{ project.summary }}</p>{% include portfolio-links.html links=project.links %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="portfolio-background">
+    <section class="portfolio-section" aria-labelledby="academic-heading">
+      <h2 id="academic-heading">학교 프로젝트</h2>
+      <ul class="portfolio-academic">
+        {% for project in portfolio.academic %}
+        <li><h3><a href="{{ project.url | relative_url }}">{{ project.title }} <span aria-hidden="true">→</span></a></h3><p>{{ project.summary }}</p></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="portfolio-section" aria-labelledby="education-heading">
+      <h2 id="education-heading">학력 · 교육</h2>
+      {% for education in portfolio.education %}
+      <div class="portfolio-education"><h3>{{ education.title }}</h3><p>{{ education.description }}</p></div>
+      {% endfor %}
+    </section>
+  </div>
+  {{ content }}
+</div>
+

@@ -11,8 +11,12 @@
     <link rel="stylesheet" href="/assets/css/sidenav.css">
     <link rel="stylesheet" href="/assets/css/toc.css">
     <link rel="stylesheet" href="/assets/css/post.css">
+    {% if page.layout == 'portfolio' %}
+    <meta name="description" content="{{ page.description | escape }}">
+    <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+    {% endif %}
     <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.png">
-    <title>BamOwl</title>
+    <title>{% if page.layout == 'portfolio' %}{{ page.title | escape }}{% else %}BamOwl{% endif %}</title>
 
     <!-- tipuesearch -->
     <link rel="stylesheet" href="/assets/tipuesearch/css/tipuesearch.css">

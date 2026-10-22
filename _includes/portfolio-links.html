@@ -1,0 +1,9 @@
+<div class="portfolio-links">
+  {% for link in include.links %}
+  {% if link.url contains '://' %}
+  <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label }} <span aria-hidden="true">↗</span></a>
+  {% else %}
+  <a href="{{ link.url | relative_url }}">{{ link.label }} <span aria-hidden="true">→</span></a>
+  {% endif %}
+  {% endfor %}
+</div>

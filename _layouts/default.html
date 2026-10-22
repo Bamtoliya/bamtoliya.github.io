@@ -3,7 +3,7 @@
 
 {% include head.html %}
 
-<body>
+<body{% if page.layout == 'portfolio' %} class="portfolio-body"{% endif %}>
     
     {% include header.html %}
 
