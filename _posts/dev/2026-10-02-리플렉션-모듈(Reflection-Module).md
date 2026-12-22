@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 리플렉션 모듈(Reflection Module)
+title: "리플렉션 모듈(Reflection Module)"
 category: dev
 date: 2026-10-02 20:40
 last_modified_at: 2026-12-22 22:29
@@ -72,7 +72,7 @@ tags: []
 | [Untitled](https://app.notion.com/p/43e90b2f7c8f81f18c53db8aad6d66ed) | 작성 완료 · 검토 중 · Publish OFF |
 | [Untitled](https://app.notion.com/p/43e90b2f7c8f8193941de6533432455a) | 작성 완료 · 검토 중 · Publish OFF |
 
-undefined
+
 3~8편은 실제 소스 함수·파일을 확인하여 기존 목차 순서대로 초안을 작성했다. 글마다 핵심 요약, 설명 도식 또는 표, 예제, 한계, 마지막 정리를 넣었다. 기존 10월 검증 결과는 당시 기록임을 표시했고 현재 검증 결과로 표현하지 않았다.
 
 
