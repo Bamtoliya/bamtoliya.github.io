@@ -42,15 +42,27 @@ jobs:
 
       - run: npm install
 
+      - run: node --test _scripts/notion-video.test.js
+
+      - name: Get Current Date and Time
+        id: date
+        run: echo "CURRENT_DATE_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")" >> $GITHUB_ENV
+
       - run: node _scripts/notion-importer.js
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           DATABASE_ID: ${{ secrets.DATABASE_ID }}
           LAST_UPDATE: ${{ vars.LAST_UPDATE}}
 
-      - name: Get Current Date and Time
-        id: date
-        run: echo "CURRENT_DATE_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")" >> $GITHUB_ENV
+      - uses: stefanzweifel/git-auto-commit-action@v4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          commit_message: "[배포] Notion 변경 사항 저장"
+          branch: gh-pages
+          commit_user_name: importer-bot 🤖
+          commit_user_email: actions@github.com
+          commit_author: importer-bot 🤖 <actions@github.com>
 
       - name: Update Repository Variable
         env:
@@ -65,17 +77,7 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/actions/variables/LAST_UPDATE \
             -d '{"name": "'$VARIABLE_NAME'", "value": "'$VARIABLE_VALUE'"}'
-          
-      - uses: stefanzweifel/git-auto-commit-action@v4
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          commit_message: "[배포] Notion 변경 사항 저장"
-          branch: gh-pages
-          commit_user_name: importer-bot 🤖
-          commit_user_email: actions@github.com
-          commit_author: importer-bot 🤖 <actions@github.com>
- 
+
   build:
     needs: importer
     runs-on: ubuntu-latest

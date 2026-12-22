@@ -21,13 +21,8 @@ function escapeCodeBlock(body) {
 const n2m = new NotionToMarkdown({ notionClient: notion });
 
 
-// Custom Transformer for Youtube embeded video for Jekyll
-n2m.setCustomTransformer("video", async(block) => {
-	//console.log(block);
-	const{ video } = block;
-	if(!video.external.url) return "";
-	return `{% youtube "${video.external.url}" %}`;
-});
+const { makeVideoTransformer } = require("./notion-video");
+n2m.setCustomTransformer("video", makeVideoTransformer());
 
 // Query the database and filter out unpublished entries
 (async () => {
@@ -122,11 +117,9 @@ tags: [${fmtags}]
 		const ftitle = `${date}-${title.replaceAll(' ', '-')}.md`
 		
 		const rt = path.join('_posts', cat.toLowerCase())
-		fs.writeFile(path.join(rt, ftitle), fm + md, (err) => {
-			if (err) {
-				console.log(err);
-			}
-		});
+		fs.mkdirSync(rt, { recursive: true });
+		fs.writeFileSync(path.join(rt, ftitle), fm + md);
+		console.log("Imported Notion page " + id + ": " + title);
 	}
 
 

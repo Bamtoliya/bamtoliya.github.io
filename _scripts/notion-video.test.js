@@ -1,0 +1,44 @@
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const fs = require("node:fs/promises");
+const os = require("node:os");
+const path = require("node:path");
+const { makeVideoTransformer, MAX_VIDEO_BYTES } = require("./notion-video");
+
+const id = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+const upload = { id, video: { type: "file", file: { url: "https://example.com/video.mp4?secret=temporary" } } };
+const mock = (headers, bytes = Buffer.from("video bytes")) => ({
+    ok: true, headers: { get: key => headers[key] }, buffer: async () => bytes
+});
+
+test("hosted video becomes a persistent local asset without leaking the signed URL", async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "bamowl-video-test-"));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const bytes = Buffer.from("video bytes");
+    const convert = makeVideoTransformer({ root, download: async (url, options) => {
+        assert.equal(url, upload.video.file.url);
+        assert.equal(options.size, MAX_VIDEO_BYTES);
+        return mock({ "content-type": "video/mp4" }, bytes);
+    }});
+    const html = await convert(upload);
+    assert.match(html, /<video controls/);
+    assert.match(html, /assets\/video\/notion\/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\.mp4/);
+    assert.doesNotMatch(html, /secret|example\.com/);
+    assert.deepEqual(await fs.readFile(path.join(root, "assets/video/notion", id + ".mp4")), bytes);
+});
+
+test("keeps external YouTube embedding and links other external videos", async () => {
+    const convert = makeVideoTransformer({ download: async () => assert.fail("external must not download") });
+    assert.equal(await convert({ id, video: { type: "external", external: { url: "https://youtu.be/abc" } } }),
+        '{% youtube "https://youtu.be/abc" %}');
+    assert.match(await convert({ id, video: { type: "external", external: { url: "https://example.com/demo" } } }), /<a href=/);
+});
+
+test("refuses unsupported and oversized files before saving and does not expose URL", async () => {
+    await assert.rejects(makeVideoTransformer({ download: async () => mock({ "content-type": "text/html" }) })(upload),
+        /unsupported video format/);
+    await assert.rejects(makeVideoTransformer({ download: async () => mock({ "content-length": String(MAX_VIDEO_BYTES + 1) }) })(upload),
+        /exceeds 95 MiB/);
+    await assert.rejects(makeVideoTransformer({ download: async () => { throw Error(upload.video.file.url); } })(upload),
+        e => /download failed/.test(e.message) && !e.message.includes("secret"));
+});
