@@ -1,4 +1,5 @@
 const fs = require("node:fs/promises");
+const { createHash } = require("node:crypto");
 const path = require("node:path");
 const fetch = require("node-fetch");
 const { execFileSync } = require("node:child_process");
@@ -64,7 +65,9 @@ async function saveMedia(block, kind, { root, download, rasterize }, types, limi
     await fs.mkdir(path.dirname(finalPath), { recursive: true });
     await fs.writeFile(finalPath, bytes);
     console.log("Saved Notion " + kind + " " + id + " (" + bytes.length + " bytes)");
-    return "{{ '/" + relative + "' | relative_url }}";
+    // Immutable content versions avoid stale CDN objects if the bytes were replaced.
+    const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+    return "{{ '/" + relative + "' | relative_url }}?v=" + version;
 }
 
 function makeVideoTransformer({ root = process.cwd(), download = fetch } = {}) {

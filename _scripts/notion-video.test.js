@@ -24,6 +24,7 @@ test("hosted video becomes a persistent local asset without leaking the signed U
     assert.match(html, /<video controls/);
     assert.match(html, /assets\/video\/notion\/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\.mp4/);
     assert.doesNotMatch(html, /secret|example\.com/);
+    assert.match(html, /\?v=[0-9a-f]{12}/);
     assert.deepEqual(await fs.readFile(path.join(root, "assets/video/notion", id + ".mp4")), bytes);
 });
 
@@ -56,6 +57,7 @@ test("hosted images are saved persistently with escaped alt text; external image
     assert.match(html, /alt="Before &amp; &quot;after&quot;"/);
     assert.match(html, /assets\/img\/notion\/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\.png/);
     assert.doesNotMatch(html, /secret|example\.com/);
+    assert.match(html, /\?v=[0-9a-f]{12}/);
     assert.deepEqual(await fs.readFile(path.join(root, "assets/img/notion", id + ".png")), bytes);
     assert.equal(await convert({ id, image: { type: "external", external: { url: "https://example.com/remote.png" } } }), undefined);
 });
