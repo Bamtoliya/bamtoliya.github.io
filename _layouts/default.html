@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 
 {% include head.html %}
 
-<body{% if page.layout == 'portfolio' %} class="portfolio-body"{% endif %}>
+<body{% if page.layout == 'portfolio' %} class="portfolio-body"{% elsif page.layout == 'post' %} class="post-body"{% endif %}>
     
     {% include header.html %}
 

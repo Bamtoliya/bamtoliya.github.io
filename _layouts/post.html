@@ -7,25 +7,29 @@ layout: default
 
 <div class = "wrapper">
 
-    <div class="article_box">
+    <article class="article_box">
+        <div class="post-meta">
         <a href="/{{page.category}}"><div id="category">{{page.category}}</div></a>
-        <div id="title">{{ page.title }}</div>
+        <h1 id="title">{{ page.title | escape }}</h1>
         <div class="post-date">Date: {{ page.date | date: "%Y-%m-%d %H:%M" }}</div>
         <div class="post-date">Update: {{ page.last_modified_at | date: "%Y-%m-%d %H:%M" }}</div>
         
         {% include post_tags.html %}
-        
-        <br />
-        <br />
+        </div>
+        <details class="mobile-toc">
+            <summary>목차 열기</summary>
+            {% include toc.html html=content class='section-nav' id='toc-mobile' %}
+        </details>
         
         {{content}}
-        <br />
-        <br />
-    </div>    
+    </article>
     <aside>
         <div>
+            <nav class="desktop-toc" aria-label="목차">
+                <strong>목차</strong>
+                {% include toc.html html=content class='section-nav' id='toc' %}
+            </nav>
             {% include recent.html %}
-            {% include toc.html html=content class='section-nav' id='toc' %}
         </div>
         
     </aside>
@@ -43,3 +47,4 @@ layout: default
 <script defer src="{{ '/assets/js/vendor/mermaid-13.0.0.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/render-mermaid.js' | relative_url }}"></script>
 {% endif %}
+<script defer src="{{ '/assets/js/post-gallery.js' | relative_url }}?v=1"></script>

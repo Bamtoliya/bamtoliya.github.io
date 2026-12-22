@@ -18,6 +18,7 @@
             const { svg } = await mermaid.render("bamowl-mermaid-" + index, source);
             const diagram = document.createElement("figure");
             diagram.className = "mermaid-diagram";
+            diagram.tabIndex = 0;
             diagram.setAttribute("aria-label", "Mermaid flowchart");
             diagram.innerHTML = svg;
             pre.replaceWith(diagram);

@@ -1,21 +1,14 @@
-<section class="button-box">
-    <div class="PageNavigation">
-        {% if page.previous.url %}
-        <div class="left-page">
-        <a href="{{page.previous.url}}">
-            {{page.previous.title}}
-            <button class="page-button left-button">Prev</button>
-            
-        </a>
-        </div>
-        {% endif %}
-        {% if page.next.url %}
-        <div class="right-page">
-        <a href="{{page.next.url}}">
-            <button class="page-button right-button">Next</button>
-            {{page.next.title}}
-        </a>
-        </div>
-        {% endif %}
-    </div>
-</section>
+<nav class="post-navigation" aria-label="이전 및 다음 글">
+    {% if page.previous.url %}
+    <a class="post-nav-card post-nav-prev" href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title | escape }}">
+        <span class="post-nav-arrow" aria-hidden="true">←</span>
+        <span><span class="post-nav-label">이전 글</span><span class="post-nav-title">{{ page.previous.title | escape }}</span></span>
+    </a>
+    {% endif %}
+    {% if page.next.url %}
+    <a class="post-nav-card post-nav-next" href="{{ page.next.url | relative_url }}" title="{{ page.next.title | escape }}">
+        <span><span class="post-nav-label">다음 글</span><span class="post-nav-title">{{ page.next.title | escape }}</span></span>
+        <span class="post-nav-arrow" aria-hidden="true">→</span>
+    </a>
+    {% endif %}
+</nav>
