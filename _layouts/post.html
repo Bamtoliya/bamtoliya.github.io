@@ -38,3 +38,8 @@ layout: default
 
 {% include pagenav.html %}
 </div>
+
+{% if content contains 'language-mermaid' %}
+<script defer src="{{ '/assets/js/vendor/mermaid-13.0.0.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/render-mermaid.js' | relative_url }}"></script>
+{% endif %}

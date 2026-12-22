@@ -261,3 +261,22 @@ img{
   max-width: 100%;
 }
 
+
+
+/* Preserve diagram labels at a legible scale; allow wide charts to scroll. */
+.article_box .mermaid-diagram {
+  margin: 1.25rem 0;
+  padding: 0.75rem;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+  background: #10161e;
+  border: 1px solid #485563;
+  border-radius: 6px;
+}
+.article_box .mermaid-diagram svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+  max-width: none;
+}

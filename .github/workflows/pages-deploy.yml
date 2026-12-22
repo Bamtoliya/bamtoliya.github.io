@@ -45,7 +45,7 @@ jobs:
       - name: Install SVG rasterizer
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends librsvg2-bin
 
-      - run: node --test _scripts/notion-video.test.js
+      - run: node --test _scripts/notion-video.test.js _scripts/mermaid-render.test.js
 
       - name: Get Current Date and Time
         id: date
@@ -104,6 +104,12 @@ jobs:
         with:
           ruby-version: '3.1' # reads from a '.ruby-version' or '.tools-version' file if 'ruby-version' is omitted
           bundler-cache: true
+
+      - name: Prepare pinned Mermaid browser runtime
+        run: |
+          mkdir -p assets/js/vendor
+          curl -fsSL --retry 3 https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js -o assets/js/vendor/mermaid-13.0.0.min.js
+          echo "bf855332d909c8a5ec994c173e012110dea009ff1fc5d562cd736a76d4971bc5  assets/js/vendor/mermaid-13.0.0.min.js" | sha256sum -c -
 
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
