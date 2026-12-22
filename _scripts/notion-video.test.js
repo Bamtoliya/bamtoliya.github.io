@@ -18,7 +18,7 @@ test("hosted video becomes a persistent local asset without leaking the signed U
     const convert = makeVideoTransformer({ root, download: async (url, options) => {
         assert.equal(url, upload.video.file.url);
         assert.equal(options.size, MAX_VIDEO_BYTES);
-        return mock({ "content-type": "video/mp4" }, bytes);
+        return mock({ "content-type": "application/mp4" }, bytes);
     }});
     const html = await convert(upload);
     assert.match(html, /<video controls/);

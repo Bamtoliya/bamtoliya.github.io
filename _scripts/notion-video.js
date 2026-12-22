@@ -5,6 +5,7 @@ const fetch = require("node-fetch");
 const MAX_VIDEO_BYTES = 95 * 1024 * 1024; // GitHub rejects individual files > 100 MiB.
 const extensions = {
     "video/mp4": "mp4",
+    "application/mp4": "mp4",
     "video/webm": "webm",
     "video/ogg": "ogv",
     "video/quicktime": "mov",
