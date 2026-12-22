@@ -42,3 +42,20 @@ test("refuses unsupported and oversized files before saving and does not expose 
     await assert.rejects(makeVideoTransformer({ download: async () => { throw Error(upload.video.file.url); } })(upload),
         e => /download failed/.test(e.message) && !e.message.includes("secret"));
 });
+
+test("hosted images are saved persistently with escaped alt text; external images are unchanged", async t => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "bamowl-image-test-"));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const { makeImageTransformer } = require("./notion-video");
+    const bytes = Buffer.from("image bytes");
+    const convert = makeImageTransformer({ root, download: async () => mock({ "content-type": "image/png" }, bytes) });
+    const image = { id, image: { type: "file", file: { url: "https://example.com/capture.png?secret=temporary" },
+        caption: [{ plain_text: 'Before & "after"' }] } };
+    const html = await convert(image);
+    assert.match(html, /<img /);
+    assert.match(html, /alt="Before &amp; &quot;after&quot;"/);
+    assert.match(html, /assets\/img\/notion\/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\.png/);
+    assert.doesNotMatch(html, /secret|example\.com/);
+    assert.deepEqual(await fs.readFile(path.join(root, "assets/img/notion", id + ".png")), bytes);
+    assert.equal(await convert({ id, image: { type: "external", external: { url: "https://example.com/remote.png" } } }), undefined);
+});

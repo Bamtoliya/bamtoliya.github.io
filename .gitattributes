@@ -1,2 +1,5 @@
 2023-08-23_12-45-45.mp4 filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# Imported videos are served by GitHub Pages as ordinary Git blobs.
+assets/video/notion/** -filter -diff -merge -text

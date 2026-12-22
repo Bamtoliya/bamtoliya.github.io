@@ -21,8 +21,9 @@ function escapeCodeBlock(body) {
 const n2m = new NotionToMarkdown({ notionClient: notion });
 
 
-const { makeVideoTransformer } = require("./notion-video");
+const { makeVideoTransformer, makeImageTransformer } = require("./notion-video");
 n2m.setCustomTransformer("video", makeVideoTransformer());
+n2m.setCustomTransformer("image", makeImageTransformer());
 
 // Query the database and filter out unpublished entries
 (async () => {
