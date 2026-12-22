@@ -79,3 +79,17 @@ test("post file name is one safe filename even when title has Undo/Redo or a que
     assert.equal(postFileName("2026-12-22", "Undo/Redo?"), "2026-12-22-Undo-Redo-.md");
     assert.equal(postFileName("2026-12-22", "Reflection - 01. Purpose"), "2026-12-22-Reflection---01.-Purpose.md");
 });
+
+test("uploaded SVG diagrams are rasterized rather than hosted as active SVG documents", async t => {
+    const { makeImageTransformer } = require("./notion-video");
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "bamowl-svg-test-"));
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>');
+    const png = Buffer.from([137,80,78,71,13,10,26,10]);
+    const convert = makeImageTransformer({ root, download: async () => mock({ "content-type": "image/svg+xml" }, svg),
+        rasterize: input => { assert.deepEqual(input, svg); return png; } });
+    const html = await convert({ id, image: { type: "file", file: { url: "https://example.com/diagram.svg" }, caption: [] } });
+    assert.match(html, /\.png/);
+    assert.doesNotMatch(html, /\.svg/);
+    assert.deepEqual(await fs.readFile(path.join(root, "assets/img/notion", id+".png")), png);
+});

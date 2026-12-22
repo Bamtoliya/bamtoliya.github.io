@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const fetch = require("node-fetch");
+const { execFileSync } = require("node:child_process");
 
 const MAX_VIDEO_BYTES = 95 * 1024 * 1024; // Stay below GitHub's per-file limit.
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
@@ -13,7 +14,7 @@ const imageTypes = {
     "image/jpeg": "jpg", "application/jpeg": "jpg",
     "image/gif": "gif", "application/gif": "gif",
     "image/webp": "webp", "application/webp": "webp",
-    "image/avif": "avif"
+    "image/avif": "avif", "image/svg+xml": "svg"
 };
 
 function escapeHtml(value) {
@@ -22,7 +23,7 @@ function escapeHtml(value) {
     })[c]);
 }
 
-async function saveMedia(block, kind, { root, download }, types, limit, directory) {
+async function saveMedia(block, kind, { root, download, rasterize }, types, limit, directory) {
     const { id } = block;
     const media = block[kind];
     const fail = reason => new Error("Notion " + kind + " " + id + ": " + reason);
@@ -43,7 +44,7 @@ async function saveMedia(block, kind, { root, download }, types, limit, director
     const mime = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
     let urlExtension = path.extname(url.pathname).slice(1).toLowerCase();
     if (urlExtension === "jpeg") urlExtension = "jpg";
-    const extension = types[mime] ||
+    let extension = types[mime] ||
         ((mime === "application/octet-stream" || !mime) && Object.values(types).includes(urlExtension) ? urlExtension : "");
     if (!extension) throw fail("unsupported " + kind + " format: " + (mime || "unknown"));
 
@@ -52,6 +53,12 @@ async function saveMedia(block, kind, { root, download }, types, limit, director
     catch { throw fail("file download failed or exceeded size limit"); }
     if (!bytes.length || bytes.length > limit) throw fail("empty or oversized file");
 
+    if (extension === "svg") {
+        // Static PNG avoids hosting an active SVG document on the blog's origin.
+        try { bytes = rasterize(bytes); } catch { throw fail("SVG rasterization failed"); }
+        if (!bytes.length || bytes.length > limit) throw fail("rasterized SVG exceeds size limit");
+        extension = "png";
+    }
     const relative = directory + "/" + id + "." + extension;
     const finalPath = path.join(root, relative);
     await fs.mkdir(path.dirname(finalPath), { recursive: true });
@@ -76,10 +83,15 @@ function makeVideoTransformer({ root = process.cwd(), download = fetch } = {}) {
     };
 }
 
-function makeImageTransformer({ root = process.cwd(), download = fetch } = {}) {
+function rasterizeSvg(bytes) {
+    return execFileSync("rsvg-convert", ["--format=png", "--width=1920", "--height=1920", "--keep-aspect-ratio"],
+        { input: bytes, maxBuffer: MAX_IMAGE_BYTES, timeout: 30000 });
+}
+
+function makeImageTransformer({ root = process.cwd(), download = fetch, rasterize = rasterizeSvg } = {}) {
     return async block => {
         if (block.image?.type === "external") return undefined; // Preserve Notion-to-MD's external image conversion.
-        const src = await saveMedia(block, "image", { root, download }, imageTypes, MAX_IMAGE_BYTES, "assets/img/notion");
+        const src = await saveMedia(block, "image", { root, download, rasterize }, imageTypes, MAX_IMAGE_BYTES, "assets/img/notion");
         const caption = (block.image.caption || []).map(part => part.plain_text || "").join("");
         const img = '<img loading="lazy" style="max-width:100%;height:auto" alt="' + escapeHtml(caption) + '" src="' + src + '">';
         return caption ? '<figure>' + img + '<figcaption>' + escapeHtml(caption) + '</figcaption></figure>' : img;

@@ -42,6 +42,9 @@ jobs:
 
       - run: npm install
 
+      - name: Install SVG rasterizer
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends librsvg2-bin
+
       - run: node --test _scripts/notion-video.test.js
 
       - name: Get Current Date and Time
