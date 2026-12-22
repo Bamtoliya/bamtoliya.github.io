@@ -22,6 +22,7 @@ const n2m = new NotionToMarkdown({ notionClient: notion });
 
 
 const { makeVideoTransformer, makeImageTransformer } = require("./notion-video");
+const { removeRenderedTableChildren, postFileName } = require("./notion-format");
 n2m.setCustomTransformer("video", makeVideoTransformer());
 n2m.setCustomTransformer("image", makeImageTransformer());
 
@@ -98,7 +99,7 @@ n2m.setCustomTransformer("image", makeImageTransformer());
 
 		const fm =`---
 layout: post
-title: ${title}
+title: ${JSON.stringify(title)}
 category: ${cat.toLowerCase()}
 date: ${cdate}
 last_modified_at: ${edate}
@@ -106,7 +107,7 @@ tags: [${fmtags}]
 ---
 `
 		const mdblocks = await n2m.pageToMarkdown(id);
-		let md = n2m.toMarkdownString(mdblocks)["parent"];
+		let md = n2m.toMarkdownString(removeRenderedTableChildren(mdblocks))["parent"];
 		if (!md || typeof md !== "string" || md.trim() === "") {
     		continue;
 		}
@@ -115,7 +116,7 @@ tags: [${fmtags}]
 		
 		const date = moment(r.created_time).format("YYYY-MM-DD")
 		//writing to file
-		const ftitle = `${date}-${title.replaceAll(' ', '-')}.md`
+		const ftitle = postFileName(date, title)
 		
 		const rt = path.join('_posts', cat.toLowerCase())
 		fs.mkdirSync(rt, { recursive: true });

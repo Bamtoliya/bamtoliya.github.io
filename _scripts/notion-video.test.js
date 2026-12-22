@@ -59,3 +59,23 @@ test("hosted images are saved persistently with escaped alt text; external image
     assert.deepEqual(await fs.readFile(path.join(root, "assets/img/notion", id + ".png")), bytes);
     assert.equal(await convert({ id, image: { type: "external", external: { url: "https://example.com/remote.png" } } }), undefined);
 });
+
+test("Notion table rows do not produce the literal undefined after a table", () => {
+    const { NotionToMarkdown } = require("notion-to-md");
+    const { removeRenderedTableChildren } = require("./notion-format");
+    const n2m = new NotionToMarkdown({ notionClient: {} });
+    const blocks = [{ type: "table", parent: "| A | B |\n| - | - |\n| 1 | 2 |", children: [
+        { type: "table_row", parent: "", children: [] }
+    ] }, { type: "paragraph", parent: "after", children: [] }];
+    assert.match(n2m.toMarkdownString(structuredClone(blocks)).parent, /undefined/);
+    const result = n2m.toMarkdownString(removeRenderedTableChildren(blocks)).parent;
+    assert.doesNotMatch(result, /undefined/);
+    assert.match(result, /\| 1 \| 2 \|/);
+    assert.match(result, /after/);
+});
+
+test("post file name is one safe filename even when title has Undo/Redo or a question mark", () => {
+    const { postFileName } = require("./notion-format");
+    assert.equal(postFileName("2026-12-22", "Undo/Redo?"), "2026-12-22-Undo-Redo-.md");
+    assert.equal(postFileName("2026-12-22", "Reflection - 01. Purpose"), "2026-12-22-Reflection---01.-Purpose.md");
+});

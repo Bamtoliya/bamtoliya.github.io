@@ -81,7 +81,8 @@ function makeImageTransformer({ root = process.cwd(), download = fetch } = {}) {
         if (block.image?.type === "external") return undefined; // Preserve Notion-to-MD's external image conversion.
         const src = await saveMedia(block, "image", { root, download }, imageTypes, MAX_IMAGE_BYTES, "assets/img/notion");
         const caption = (block.image.caption || []).map(part => part.plain_text || "").join("");
-        return '<img loading="lazy" style="max-width:100%;height:auto" alt="' + escapeHtml(caption) + '" src="' + src + '">';
+        const img = '<img loading="lazy" style="max-width:100%;height:auto" alt="' + escapeHtml(caption) + '" src="' + src + '">';
+        return caption ? '<figure>' + img + '<figcaption>' + escapeHtml(caption) + '</figcaption></figure>' : img;
     };
 }
 
