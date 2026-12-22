@@ -306,9 +306,10 @@
   border-radius: 8px;
   display: grid;
   place-items: center;
+  align-self: center;
   color: var(--post-accent);
-  font-size: 22px;
 }
+.post-body .post-nav-arrow svg { display: block; width: 20px; height: 20px; }
 .post-body .post-nav-label { display: block; color: var(--post-muted); font-size: 13px; margin-bottom: 5px; }
 .post-body .post-nav-title {
   display: -webkit-box;
@@ -414,9 +415,9 @@ html:has(.post-image-dialog[open]) { overflow: hidden; }
   .post-body .topnav .search-container button { flex-basis: 34px; padding: 5px; }
   .post-body .wrapper { padding: 16px 14px 28px; }
   .post-body .article_box #title { font-size: 27px; }
-  .post-body .post-nav-card { padding: 12px; grid-template-columns: minmax(0, 1fr); gap: 7px; }
-  .post-body .post-nav-next { grid-template-columns: minmax(0, 1fr); text-align: left; }
-  .post-body .post-nav-next .post-nav-arrow { grid-row: 1; justify-self: end; }
+  .post-body .post-nav-card { padding: 10px; grid-template-columns: 32px minmax(0, 1fr); gap: 7px; }
+  .post-body .post-nav-next { grid-template-columns: minmax(0, 1fr) 32px; text-align: right; }
+  .post-body .post-nav-arrow { width: 32px; height: 32px; }
   .post-body .post-nav-title { font-size: 14px; }
   .post-body .post-image-dialog { width: 98vw; height: 94dvh; padding: 8px; }
   .post-image-toolbar { gap: 5px; }

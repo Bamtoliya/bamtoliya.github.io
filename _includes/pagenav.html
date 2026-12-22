@@ -1,14 +1,14 @@
 <nav class="post-navigation" aria-label="이전 및 다음 글">
     {% if page.previous.url %}
     <a class="post-nav-card post-nav-prev" href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title | escape }}">
-        <span class="post-nav-arrow" aria-hidden="true">←</span>
+        <span class="post-nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span>
         <span><span class="post-nav-label">이전 글</span><span class="post-nav-title">{{ page.previous.title | escape }}</span></span>
     </a>
     {% endif %}
     {% if page.next.url %}
     <a class="post-nav-card post-nav-next" href="{{ page.next.url | relative_url }}" title="{{ page.next.title | escape }}">
         <span><span class="post-nav-label">다음 글</span><span class="post-nav-title">{{ page.next.title | escape }}</span></span>
-        <span class="post-nav-arrow" aria-hidden="true">→</span>
+        <span class="post-nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
     </a>
     {% endif %}
 </nav>
