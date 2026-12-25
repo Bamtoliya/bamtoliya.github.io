@@ -47,10 +47,10 @@ layout: default
 <script defer src="{{ '/assets/js/vendor/mermaid-13.0.0.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/render-mermaid.js' | relative_url }}"></script>
 {% endif %}
-{% if content contains '$' %}
+{% if content contains '$' or content contains '\[' or content contains '\(' %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="if (typeof renderMathInElement === 'function') renderMathInElement(document.querySelector('.article_box'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'], throwOnError: false });"></script>
+    onload="if (typeof renderMathInElement === 'function') renderMathInElement(document.querySelector('.article_box'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}], ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'], throwOnError: false });"></script>
 {% endif %}
 <script defer src="{{ '/assets/js/post-gallery.js' | relative_url }}?v=1"></script>
