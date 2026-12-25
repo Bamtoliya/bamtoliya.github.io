@@ -8,7 +8,7 @@
         securityLevel: "strict",
         theme: "dark",
         fontFamily: 'system-ui, "Malgun Gothic", sans-serif',
-        flowchart: { useMaxWidth: false }
+        flowchart: { useMaxWidth: true }
     });
 
     for (const [index, code] of blocks.entries()) {

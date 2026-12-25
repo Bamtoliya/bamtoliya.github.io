@@ -22,7 +22,7 @@ const n2m = new NotionToMarkdown({ notionClient: notion });
 
 
 const { makeVideoTransformer, makeImageTransformer } = require("./notion-video");
-const { removeRenderedTableChildren, postFileName } = require("./notion-format");
+const { removeRenderedTableChildren, fixDetailsMarkdown, postFileName } = require("./notion-format");
 n2m.setCustomTransformer("video", makeVideoTransformer());
 n2m.setCustomTransformer("image", makeImageTransformer());
 
@@ -112,6 +112,7 @@ tags: [${fmtags}]
     		continue;
 		}
 
+		md = fixDetailsMarkdown(md);
 		md = escapeCodeBlock(md);
 		
 		const date = moment(r.created_time).format("YYYY-MM-DD")

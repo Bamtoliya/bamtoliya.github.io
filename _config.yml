@@ -68,6 +68,15 @@ last-modified-at:
 # Conversion
 markdown: kramdown
 highlighter: rouge
+kramdown:
+  math_engine: nil
+
+jekyll-spaceship:
+  processors:
+    - table-processor
+    - media-processor
+    - emoji-processor
+    - element-processor
 
 permalink: /:categories/:title
 

@@ -183,6 +183,36 @@
 }
 .post-body .article_box h2[id^="tldr"] + ul { padding-inline-start: 2.2rem; }
 .post-body .article_box blockquote p { margin: 0.25em 0; }
+.post-body .article_box details:not(.mobile-toc) {
+  margin: 0.9rem 0;
+  padding: 12px 16px;
+  background: #141d27;
+  border: 1px solid var(--post-border);
+  border-radius: 8px;
+}
+.post-body .article_box details:not(.mobile-toc) > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #eef2f6;
+  list-style-position: outside;
+  margin-left: 1.1em;
+}
+.post-body .article_box details:not(.mobile-toc) > summary:hover {
+  color: var(--post-accent);
+}
+.post-body .article_box details:not(.mobile-toc)[open] > summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--post-border);
+}
+.post-body .article_box details:not(.mobile-toc) > :last-child {
+  margin-bottom: 0;
+}
+.post-body .article_box .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
 .post-body .article_box table {
   display: block;
   width: 100%;
@@ -243,8 +273,9 @@
 }
 .post-body .article_box .mermaid-diagram svg {
   display: block;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-width: none;
   margin-inline: auto;
 }
 .post-body .wrapper > aside {

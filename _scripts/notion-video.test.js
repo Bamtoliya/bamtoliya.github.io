@@ -95,3 +95,17 @@ test("uploaded SVG diagrams are rasterized rather than hosted as active SVG docu
     assert.doesNotMatch(html, /\.svg/);
     assert.deepEqual(await fs.readFile(path.join(root, "assets/img/notion", id+".png")), png);
 });
+
+test("fixDetailsMarkdown enables Kramdown parsing inside Notion toggle blocks without touching fenced code", () => {
+    const { NotionToMarkdown } = require("notion-to-md");
+    const { fixDetailsMarkdown } = require("./notion-format");
+    const n2m = new NotionToMarkdown({ notionClient: {} });
+    const blocks = [{ type: "toggle", parent: "배경지식", children: [
+        { type: "paragraph", parent: "**볼드**와 `코드`", children: [] }
+    ] }];
+    const raw = n2m.toMarkdownString(blocks).parent + "\n```html\n<details>\n  <summary>literal</summary>\n  </details>\n```\n";
+    const fixed = fixDetailsMarkdown(raw);
+    assert.match(fixed, /<details markdown="1">\r?\n<summary>배경지식<\/summary>/);
+    assert.match(fixed, /\r?\n<\/details>\r?\n/);
+    assert.match(fixed, /```html\n<details>\n  <summary>literal<\/summary>\n  <\/details>\n```/);
+});
