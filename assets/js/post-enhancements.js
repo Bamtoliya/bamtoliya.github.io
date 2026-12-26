@@ -181,7 +181,8 @@
         zoomBtn.setAttribute("aria-pressed", "false");
         zoomBtn.textContent = "원본 크기";
         const clone = svg.cloneNode(true);
-        clone.removeAttribute("style");
+        clone.style.removeProperty("max-width");
+        if (clone.id) clone.id += "-zoom";
         const vb = clone.getAttribute("viewBox");
         if (vb) {
           const parts = vb.trim().split(/\s+/).map(Number);
