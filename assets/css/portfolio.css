@@ -40,6 +40,7 @@
 .portfolio-page h3 { font-size: 23px; line-height: 1.4; letter-spacing: -.025em; }
 .portfolio-feature-title h3 { font-size: 30px; }
 .portfolio-page .portfolio-project-summary { margin-top: 14px; color: #c1cdce; font-size: 15px; }
+.portfolio-feature-thumb, .portfolio-project-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 16px; border: 1px solid var(--portfolio-line); border-radius: 6px; background: var(--portfolio-surface); }
 .portfolio-page .portfolio-tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; list-style: none; margin-top: 18px; }
 .portfolio-tags li { border: 1px solid var(--portfolio-line); color: var(--portfolio-muted); padding: 2px 8px; font-size: 11px; }
 .portfolio-feature-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--portfolio-line); margin-top: 26px; padding-top: 22px; }

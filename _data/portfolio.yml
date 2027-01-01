@@ -1,4 +1,4 @@
-updated: "2026.10"
+updated: "2027.01"
 name: 차명훈
 name_en: MyungHoon Cha
 intro: C++로 게임을 구현하고, 렌더링과 제작 도구를 만듭니다.
@@ -12,6 +12,8 @@ featured:
   category: 자체 엔진 · 개인 프로젝트
   period: 2026.01 — 진행 중
   status: 개발 중
+  image: /assets/img/notion/43e90b2f-7c8f-815c-bbab-dae8302f1d53.png
+  image_alt: BamEngine 수면·폭포 렌더링 비교 화면
   summary: 런타임과 에디터를 분리하고, Reflection 기반 씬 편집·저장·복원을 연결하는 C++ 게임 엔진입니다.
   tags: [C++20/23, DirectX12, SDL_GPU, EnTT, CMake]
   highlights:
@@ -25,6 +27,12 @@ featured:
   links:
     - label: GitHub
       url: https://github.com/Bamtoliya/BamEngine
+    - label: 아키텍처 데브로그
+      url: /dev/BamEngine-아키텍처-데브로그-00.-시리즈-허브-—-자체-C++-게임-엔진의-전체-구조와-기술-여정
+    - label: 개발기 전체 보기
+      url: /search/?q=BamEngine
+    - label: Reflection 모듈
+      url: /dev/리플렉션-모듈(Reflection-Module)
 
 projects:
   - id: stellar-blade
@@ -33,6 +41,8 @@ projects:
     category: 팀 프로젝트 · 7인
     period: 2025.07 — 2025.09
     role: 렌더링 · 셰이더 · 배치 툴
+    image: https://img.youtube.com/vi/im5AL_d8uKY/hqdefault.jpg
+    image_alt: 스텔라 블레이드 모작 시연 영상 썸네일
     summary: 상용 게임 엔진 없이 DirectX11로 제작한 3D 액션 게임 모작입니다. 다양한 재질과 환경·화면 효과를 하나의 렌더링 파이프라인에 연결했습니다.
     tags: [C++, DirectX11, HLSL, Compute Shader]
     highlights:
@@ -59,12 +69,16 @@ projects:
     links:
       - label: GitHub
         url: https://github.com/Bamtoliya/DX11MH
+      - label: 개발 기록
+        url: /dev/Sonic-Frontier-모작
   - id: project-warlock
     number: "03"
     title: Project Warlock 모작
     category: 팀 프로젝트 · 4인
     period: 2025.02 — 2025.04
     role: 렌더링 · 이펙트 · 사운드
+    image: https://img.youtube.com/vi/QFo6wph4nMU/hqdefault.jpg
+    image_alt: Project Warlock 모작 시연 영상 썸네일
     summary: DirectX9 기반 FPS 모작에서 렌더 순서, 이펙트와 파티클, FMOD 사운드 컴포넌트를 담당했습니다.
     tags: [C++, DirectX9, FMOD]
     highlights:
@@ -74,6 +88,8 @@ projects:
     links:
       - label: GitHub
         url: https://github.com/Jusin151/JusinSRTeamJW
+      - label: 개발 기록
+        url: /dev/SR-Team-Project(모작)
       - label: 시연 영상
         url: https://youtu.be/QFo6wph4nMU
   - id: baba-is-you
@@ -82,6 +98,8 @@ projects:
     category: 개인 프로젝트
     period: 2024.12 — 2025.01
     role: 게임 로직 · 그리드 · 맵 툴
+    image: https://img.youtube.com/vi/zk5nufwcb_8/hqdefault.jpg
+    image_alt: Baba Is You 모작 시연 영상 썸네일
     summary: 단어의 배치가 게임 규칙이 되는 퍼즐을 Windows API로 구현했습니다. 규칙 검사와 이동, 되돌리기, 스테이지 편집을 한 프로젝트에서 다뤘습니다.
     tags: [C++, Windows API, FMOD]
     highlights:
@@ -91,6 +109,8 @@ projects:
     links:
       - label: GitHub
         url: https://github.com/Bamtoliya/BabaIsYouClone
+      - label: 개발 기록
+        url: /dev/Baba-Is-you-모작
       - label: 시연 영상
         url: https://youtu.be/zk5nufwcb_8
 
@@ -131,6 +151,10 @@ earlier_projects:
     image: /assets/img/dev/BamOwlThumbnail.png
     summary: Jekyll과 GitHub Pages 기반 개인 사이트. Notion을 글 작성 도구로 연결하고 발행 흐름을 구성했습니다.
     links:
+      - label: 개발 기록
+        url: /dev/BamOwl.com
+      - label: 홈페이지 정비
+        url: /dev/홈페이지-정비
       - label: GitHub
         url: https://github.com/Bamtoliya/bamtoliya.github.io
   - title: BDO Desktop Alarm

@@ -26,6 +26,9 @@ layout: default
       <div class="portfolio-project-meta"><span>{{ project.category }}</span><span class="portfolio-status">{{ project.status }}</span></div>
       <div class="portfolio-feature-title"><h3>{{ project.title }}</h3><p>{{ project.period }}</p></div>
       <p class="portfolio-project-summary">{{ project.summary }}</p>
+      {% if project.image %}
+      <img class="portfolio-feature-thumb" src="{% if project.image contains '://' %}{{ project.image }}{% else %}{{ project.image | relative_url }}{% endif %}" alt="{{ project.image_alt | default: project.title | escape }}" loading="lazy">
+      {% endif %}
       <ul class="portfolio-tags" aria-label="사용 기술">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
       <div class="portfolio-feature-details">
         {% for highlight in project.highlights %}
@@ -46,6 +49,9 @@ layout: default
         <h3>{{ project.title }}</h3>
         <p class="portfolio-project-period">{{ project.period }}</p>
         <p class="portfolio-project-role">{{ project.role }}</p>
+        {% if project.image %}
+        <img class="portfolio-project-thumb" src="{% if project.image contains '://' %}{{ project.image }}{% else %}{{ project.image | relative_url }}{% endif %}" alt="{{ project.image_alt | default: project.title | escape }}" loading="lazy">
+        {% endif %}
         <p class="portfolio-project-summary">{{ project.summary }}</p>
         <ul class="portfolio-tags" aria-label="사용 기술">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
         <ul class="portfolio-highlights">{% for highlight in project.highlights %}<li>{{ highlight }}</li>{% endfor %}</ul>
