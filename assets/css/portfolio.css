@@ -14,6 +14,9 @@
 }
 .portfolio-body .footer_info { position: static; }
 .portfolio-body .content-box { margin-bottom: 60px; }
+.portfolio-body .topnav .search-container form { display: flex; flex-direction: row-reverse; align-items: stretch; }
+.portfolio-body .topnav .search-container input[type=text] { min-width: 0; padding: 8px 10px; border: 1px solid #354247; border-radius: 6px 0 0 6px; background: #0d1117; color: #e4e9e8; font: inherit; font-size: 14px; line-height: 1.2; }
+.portfolio-body .topnav .search-container button { border: 1px solid #354247; border-left: 0; border-radius: 0 6px 6px 0; background: #253345; color: #e4e9e8; padding: 0 12px; }
 .portfolio-page h1, .portfolio-page h2, .portfolio-page h3,
 .portfolio-page h4, .portfolio-page p, .portfolio-page ul { margin: 0; }
 .portfolio-page a { color: var(--portfolio-accent); text-underline-offset: 5px; }
