@@ -28,7 +28,7 @@ featured:
     - label: GitHub
       url: https://github.com/Bamtoliya/BamEngine
     - label: 아키텍처 데브로그
-      url: /dev/BamEngine-아키텍처-데브로그-00.-시리즈-허브-—-자체-C++-게임-엔진의-전체-구조와-기술-여정
+      url: /dev/BamEngine-아키텍처-데브로그-00.-시리즈-허브-자체-C++-게임-엔진의-전체-구조와-기술-여정
     - label: 개발기 전체 보기
       url: /search/?q=BamEngine
     - label: Reflection 모듈
