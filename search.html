@@ -1,19 +1,21 @@
 ---
 title: Search
 description: "Search this site"
-layout: page
+layout: default
 permalink: /search/
 tipue_search_active: true
 exclude_from_search: true
 ---
 
-<form action="{{ page.url | relative_url }}">
-  <div class="tipue_search_left"><img src="{{ "/assets/tipuesearch/search.png" | relative_url }}" class="tipue_search_icon"></div>
-  <div class="tipue_search_right"><input type="text" name="q" id="tipue_search_input" pattern=".{1,}" title="At least 1 characters" required></div>
-  <div style="clear: both;"></div>
-</form>
+<section class="search-panel">
+  <h1>Search</h1>
+  <form class="search-form" action="{{ page.url | relative_url }}">
+    <img src="{{ '/assets/tipuesearch/search.png' | relative_url }}" alt="">
+    <input type="text" name="q" id="tipue_search_input" placeholder="제목, 본문, 태그로 검색..." pattern=".{1,}" title="1자 이상 입력하세요" aria-label="사이트 검색" required>
+  </form>
 
-<div id="tipue_search_content"></div>
+  <div id="tipue_search_content"></div>
+</section>
 
 <script>
 $(document).ready(function() {
@@ -24,5 +26,3 @@ $(document).ready(function() {
     });
 });
 </script>
-
-

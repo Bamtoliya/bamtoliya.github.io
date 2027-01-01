@@ -1,16 +1,8 @@
 ---
 title: BamOwl Diary
-layout: default
+heading: Diary
+layout: category
+category_key: diary
+category_format: editorial
+category_description: 하루의 짧은 메모와 개인 기록을 남깁니다.
 ---
-
-<h1>Diary: Latest Posts</h1>
-
-<ul style="list-style:none;">
-  {% for post in site.posts %}
-  {% if post.category == "diary"%}
-  <li>
-      <h2><a href="{{ post.url }}">{{ post.title }}</a><span class="diary">{{post.date |  date: "%m/%d/%Y"}}</span></h2>      
-  </li>
-  {% endif %}
-  {% endfor %}
-</ul>

@@ -10,16 +10,20 @@
     <link rel="stylesheet" href="/assets/css/sidenav.css">
     <link rel="stylesheet" href="/assets/css/toc.css">
     <link rel="stylesheet" href="/assets/css/post.css">
-    {% if page.layout == 'post' %}
+    {% if page.layout != 'portfolio' %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+    {% endif %}
+    {% if page.layout == 'post' %}
     <link rel="stylesheet" href="{{ '/assets/css/reading-layout.css' | relative_url }}?v=5">
+    {% elsif page.layout != 'portfolio' %}
+    <link rel="stylesheet" href="{{ '/assets/css/site-layout.css' | relative_url }}?v=1">
     {% endif %}
     {% if page.layout == 'portfolio' %}
     <meta name="description" content="{{ page.description | escape }}">
     <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
     {% endif %}
     <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.png">
-    <title>{% if page.layout == 'portfolio' %}{{ page.title | escape }}{% else %}BamOwl{% endif %}</title>
+    <title>{% if page.layout == 'portfolio' %}{{ page.title | escape }}{% elsif page.title and page.title != 'home' %}{{ page.title | escape }} · BamOwl{% else %}BamOwl{% endif %}</title>
 
     <!-- tipuesearch -->
     <link rel="stylesheet" href="/assets/tipuesearch/css/tipuesearch.css">

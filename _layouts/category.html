@@ -1,0 +1,93 @@
+---
+layout: default
+---
+{% assign cat_key = page.category_key %}
+{% assign cat_format = page.category_format | default: 'editorial' %}
+{% assign default_view = 'grid' %}
+{% if cat_format == 'tech' %}
+  {% assign default_view = 'list' %}
+{% endif %}
+
+{% assign cat_posts = site.posts | where: "category", cat_key %}
+{% assign all_tags = "" | split: "" %}
+{% for post in cat_posts %}
+  {% for tag in post.tags %}
+    {% assign clean_tag = tag | strip %}
+    {% if clean_tag != "" %}
+      {% unless all_tags contains clean_tag %}
+        {% assign all_tags = all_tags | push: clean_tag %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% assign sorted_tags = all_tags | sort %}
+
+<section class="cat-page cat-format-{{ cat_format }}" data-format="{{ cat_format }}" data-default-view="{{ default_view }}">
+  <header class="cat-header">
+    <div>
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.category_description %}
+      <p>{{ page.category_description }}</p>
+      {% endif %}
+    </div>
+    {% if page.channel_url %}
+    <a class="btn-secondary" href="{{ page.channel_url }}" target="_blank" rel="noopener noreferrer">
+      {{ page.channel_label | default: "채널 방문" }} ↗
+    </a>
+    {% endif %}
+  </header>
+
+  <div class="cat-controls">
+    <input type="search" class="cat-search" id="cat-search" placeholder="제목 또는 태그 검색..." aria-label="카테고리 내 검색">
+    <span class="cat-count" id="cat-count">{{ cat_posts.size }}개의 글</span>
+    <div class="cat-view-toggle" role="group" aria-label="보기 방식 전환">
+      <button type="button" data-view="list"{% if default_view == 'list' %} class="is-active" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>리스트</button>
+      <button type="button" data-view="grid"{% if default_view == 'grid' %} class="is-active" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>카드</button>
+    </div>
+  </div>
+
+  {% if sorted_tags.size > 0 %}
+  <div class="cat-tags" id="cat-tags" role="group" aria-label="태그 필터">
+    <button type="button" class="tag-chip is-active" data-tag="">전체</button>
+    {% for tag in sorted_tags %}
+    <button type="button" class="tag-chip" data-tag="{{ tag | downcase | escape }}">#{{ tag }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="cat-items is-{{ default_view }}" id="cat-items">
+    {% for post in cat_posts %}
+      {% assign tag_list = "" | split: "" %}
+      {% for tag in post.tags %}
+        {% assign clean_tag = tag | strip %}
+        {% if clean_tag != "" %}
+          {% assign tag_list = tag_list | push: clean_tag %}
+        {% endif %}
+      {% endfor %}
+      {% assign excerpt_text = post.excerpt | strip_html | normalize_whitespace | truncate: 120 %}
+      <article class="post-card" data-title="{{ post.title | downcase | escape }}" data-tags="{{ tag_list | join: '||' | downcase | escape }}">
+        <div class="post-card-meta">
+          <span class="post-badge">{{ cat_key }}</span>
+          <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        </div>
+        <h2 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        {% if excerpt_text != "" %}
+        <p class="post-card-excerpt">{{ excerpt_text }}</p>
+        {% endif %}
+        {% if tag_list.size > 0 %}
+        <div class="post-card-tags">
+          {% for tag in tag_list %}
+          <a class="tag-chip" href="{{ '/search/' | relative_url }}?q={{ tag | url_encode }}">#{{ tag }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+
+  <p class="cat-empty" id="cat-empty"{% if cat_posts.size > 0 %} hidden{% endif %}>
+    {% if cat_posts.size == 0 %}아직 등록된 글이 없습니다.{% else %}조건에 맞는 글이 없습니다.{% endif %}
+  </p>
+</section>
+
+<script src="{{ '/assets/js/category-view.js' | relative_url }}?v=1" defer></script>
