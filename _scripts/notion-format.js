@@ -1,8 +1,8 @@
-// Notion-to-MD 2.x renders a table's rows into its parent Markdown, then
-// erroneously treats those same empty table_row blocks as nested content.
+// Notion-to-MD 2.x renders table and callout children into their parent Markdown,
+// then erroneously treats those same child blocks as nested content.
 function removeRenderedTableChildren(blocks) {
     for (const block of blocks) {
-        if (block.type === "table") block.children = [];
+        if (block.type === "table" || block.type === "callout") block.children = [];
         else if (block.children?.length) removeRenderedTableChildren(block.children);
     }
     return blocks;

@@ -6,7 +6,7 @@ layout: default
 <section class="banner">
     <div class="banner-box1">
         <a href="https://www.youtube.com/channel/UCxLKxVXG1lG3YLZTctRybng">
-            <img src="assets\img\Youtube-Banner.gif" />
+            <img src="/assets/img/Youtube-Banner.gif" alt="YouTube Banner" />
         </a>
     </div><!---Youtube banner and link-->
 
@@ -19,7 +19,7 @@ layout: default
 
 
 <section><!--Post Section-->
-Lastest Posts
+Latest Posts
 
 <ul style="list-style:none;">
 {% for post in site.posts limit: 10 %}

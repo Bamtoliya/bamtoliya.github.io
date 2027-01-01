@@ -1,5 +1,6 @@
 /* Reading layout for technical posts. Keep the existing site colors and logo. */
 .post-body {
+  color-scheme: dark;
   --post-text: #d4dbe3;
   --post-muted: #9aa8b7;
   --post-border: #354253;
@@ -360,7 +361,12 @@
   max-width: 100%;
   overflow-x: auto;
 }
-.post-body .article_box pre { font-size: 14px; line-height: 1.65; }
+.post-body .article_box pre {
+  font-size: 14px;
+  line-height: 1.65;
+  scrollbar-color: #354253 #0d1117;
+  scrollbar-width: thin;
+}
 .post-body .article_box pre code { font-family: "Cascadia Code", Consolas, monospace; }
 .post-body .article_box :not(pre) > code {
   color: #f0b5ac;
@@ -447,6 +453,8 @@
   font-size: 14px;
   line-height: 1.6;
   padding: 0 6px 10px 0;
+  scrollbar-color: #354253 #0d1117;
+  scrollbar-width: thin;
 }
 .post-body .desktop-toc {
   border: 1px solid var(--post-border);
@@ -466,7 +474,7 @@
 .post-body .section-nav ul { padding-inline-start: 1.15em; }
 .post-body .section-nav li { margin: 0.35em 0; }
 .post-body .section-nav a {
-  display: inline-block;
+  display: inline;
   transition: color 140ms ease;
 }
 .post-body .section-nav a:hover { color: var(--post-accent); text-decoration: underline; }

@@ -109,3 +109,16 @@ test("fixDetailsMarkdown enables Kramdown parsing inside Notion toggle blocks wi
     assert.match(fixed, /\r?\n<\/details>\r?\n/);
     assert.match(fixed, /```html\n<details>\n  <summary>literal<\/summary>\n  <\/details>\n```/);
 });
+
+test("removeRenderedTableChildren clears duplicate children on table and callout blocks", () => {
+    const { removeRenderedTableChildren } = require("./notion-format");
+    const blocks = [
+        { type: "table", children: [{ type: "table_row", children: [] }] },
+        { type: "callout", children: [{ type: "bulleted_list_item", children: [] }] },
+        { type: "toggle", children: [{ type: "paragraph", children: [] }] }
+    ];
+    removeRenderedTableChildren(blocks);
+    assert.deepEqual(blocks[0].children, []);
+    assert.deepEqual(blocks[1].children, []);
+    assert.equal(blocks[2].children.length, 1);
+});
