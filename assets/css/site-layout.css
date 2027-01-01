@@ -631,20 +631,24 @@
 .site-body .search-form img {
   width: 18px;
   height: 18px;
-  opacity: 0.75;
+  opacity: 0.85;
+  filter: invert(0.85);
   flex: 0 0 auto;
 }
 
+.site-body .search-form #tipue_search_input,
 .site-body .search-form input[type="text"] {
   flex: 1 1 auto;
   min-width: 0;
   width: 100%;
   border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--site-heading);
   font: inherit;
   font-size: 15.5px;
   padding: 6px 2px;
+  box-shadow: none;
 }
 
 .site-body .search-form input[type="text"]:focus {

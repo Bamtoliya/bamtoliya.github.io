@@ -16,7 +16,7 @@
     {% if page.layout == 'post' %}
     <link rel="stylesheet" href="{{ '/assets/css/reading-layout.css' | relative_url }}?v=5">
     {% elsif page.layout != 'portfolio' %}
-    <link rel="stylesheet" href="{{ '/assets/css/site-layout.css' | relative_url }}?v=1">
+    <link rel="stylesheet" href="{{ '/assets/css/site-layout.css' | relative_url }}?v=2">
     {% endif %}
     {% if page.layout == 'portfolio' %}
     <meta name="description" content="{{ page.description | escape }}">
@@ -30,5 +30,5 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
     <script src="/assets/tipuesearch/tipuesearch_content.js"></script>
     <script src="/assets/tipuesearch/tipuesearch_set.js"></script>
-    <script src="/assets/tipuesearch/tipuesearch.min.js"></script>
+    <script src="/assets/tipuesearch/tipuesearch.min.js?v=2"></script>
 </head>
